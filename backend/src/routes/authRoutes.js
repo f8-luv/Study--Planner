@@ -34,7 +34,7 @@ router.post("/register", async (req, res) =>{
             return res.status(400).json({ message: "Username is already taken." });
         }
 
-        const profileImage = `https://api.dicebear.com/9.x/adventurer/svg?seed=${username}`;
+const profileImage = `https://api.dicebear.com/9.x/adventurer/png?seed=${username}&size=128`;
 
         const user = new User({
             username,
@@ -54,6 +54,7 @@ router.post("/register", async (req, res) =>{
                 _id: user._id,
                 username: user.username,
                 email: user.email,
+                profilePic: user.profileImage,
             }
         })
 
@@ -82,6 +83,7 @@ router.post("/login", async (req, res) =>{
                 _id: user._id,
                 username: user.username,
                 email: user.email,
+                profilePic: user.profileImage,
             }
         })
         
