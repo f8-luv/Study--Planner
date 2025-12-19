@@ -1,7 +1,12 @@
-import mongoose from 'mongoose';
+import mongoose from "mongoose";
 
-const todoSchema = new mongoose.Schema({
-    
-})
+const ToDoSchema = new mongoose.Schema(
+  {
+    todo: { type: String, required: true },
+    startDate: { type: String, required: true },
+    endDate: { type: String, required: true },
+  },
+  { timestamps: true }
+);
 
-export default mongoose.model('Todo', todoSchema);
+export const ToDo = mongoose.model("ToDo", ToDoSchema);
